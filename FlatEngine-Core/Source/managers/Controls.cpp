@@ -448,8 +448,8 @@ namespace FlatEngine
                 mappingContexts.push_back(mappingContext);
             }
 
-            json engineContextData = JsonHelper::LoadFileData("../engine/mappingContexts/EngineContext.mpc");
-            engineContext.PutData(engineContextData, "EngineContext");
+            json engineContextData = JsonHelper::LoadFileData("../engine/mappingContexts/FL_EngineContext.mpc");
+            engineContext.PutData(engineContextData, "FL_EngineContext");
         }
 
         MappingContext* GetMappingContext(std::string contextName)

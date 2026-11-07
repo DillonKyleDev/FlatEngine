@@ -28,7 +28,7 @@ ifeq ($(origin AR), default)
   AR = ar
 endif
 RESCOMP = windres
-INCLUDES += -ISource -I../Vendor/includes/Box2D/include -I../Vendor/includes/ImGui/ImGui_Docking -I../Vendor/includes/spdlog/include -isystem ../Vendor/includes/Stb_Image -isystem ../Vendor/includes/tinyobjloader -isystem ../Vendor/includes/ImGui/Backends -isystem ../Vendor/includes/ImGui/ImGui_Docking -isystem ../Vendor/includes/ImGui/ImGui_Docking/misc/debuggers -isystem ../Vendor/includes/Json_Formatter -isystem ../Vendor/includes/ImSequencer -isystem ../Vendor/includes/Lua -isystem ../Vendor/includes/Sol2 -isystem ../Vendor/includes/Sol2/include -isystem ../Vendor/includes/Sol2/include/sol -isystem ../Vendor/includes/Box2D/include -isystem /usr/include/SDL2 -isystem /usr/include/vulkan -isystem /usr/include/glm
+INCLUDES += -ISource -I../Vendor/includes/Box2D/include -I../Vendor/includes/ImGui/ImGui_Docking -I../Vendor/includes/spdlog/include -isystem../Vendor/includes/Stb_Image -isystem../Vendor/includes/tinyobjloader -isystem../Vendor/includes/ImGui/Backends -isystem../Vendor/includes/ImGui/ImGui_Docking -isystem../Vendor/includes/ImGui/ImGui_Docking/misc/debuggers -isystem../Vendor/includes/Json_Formatter -isystem../Vendor/includes/ImSequencer -isystem../Vendor/includes/Lua -isystem../Vendor/includes/Sol2 -isystem../Vendor/includes/Sol2/include -isystem../Vendor/includes/Sol2/include/sol -isystem../Vendor/includes/Box2D/include -isystem/usr/include/SDL2 -isystem/usr/include/vulkan -isystem/usr/include/glm
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
@@ -271,7 +271,7 @@ $(TARGETDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(TARGETDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR))
+	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR)) 2>nul || if exist $(subst /,\\,$(TARGETDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 $(OBJDIR):
@@ -279,7 +279,7 @@ $(OBJDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(OBJDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(OBJDIR))
+	$(SILENT) mkdir $(subst /,\\,$(OBJDIR)) 2>nul || if exist $(subst /,\\,$(OBJDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 clean:

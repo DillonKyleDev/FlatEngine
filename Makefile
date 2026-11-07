@@ -13,15 +13,15 @@ ifeq ($(config),debug)
   FlatEngine_Editor_config = debug
   FlatEngine_Runtime_config = debug
 
-else ifeq ($(config),release)
-  FlatEngine_Core_config = release
-  FlatEngine_Editor_config = release
-  FlatEngine_Runtime_config = release
-
 else ifeq ($(config),dist)
   FlatEngine_Core_config = dist
   FlatEngine_Editor_config = dist
   FlatEngine_Runtime_config = dist
+
+else ifeq ($(config),release)
+  FlatEngine_Core_config = release
+  FlatEngine_Editor_config = release
+  FlatEngine_Runtime_config = release
 
 else
   $(error "invalid configuration $(config)")
@@ -63,8 +63,8 @@ help:
 	@echo ""
 	@echo "CONFIGURATIONS:"
 	@echo "  debug"
-	@echo "  release"
 	@echo "  dist"
+	@echo "  release"
 	@echo ""
 	@echo "TARGETS:"
 	@echo "   all (default)"

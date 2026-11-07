@@ -70,7 +70,12 @@ namespace FlatGui
 					FL::Controls::selectedMappingContextName = "None";
 			}
 
-			FL::Controls::MappingContext* currentContext = FL::Controls::GetMappingContext(FL::Controls::selectedMappingContextName);
+			FL::Controls::MappingContext* currentContext = nullptr;
+			
+			if (FL::Controls::selectedMappingContextName == FL::Controls::engineContext.GetName())
+				currentContext = &FL::Controls::engineContext;
+			else
+				currentContext = FL::Controls::GetMappingContext(FL::Controls::selectedMappingContextName);
 
 			ImGui::BeginChild("Context Selection", FL::Vector2(0), FL::GuiCore::headerFlags);
 			// {
@@ -84,6 +89,10 @@ namespace FlatGui
 					if (FL::Controls::selectedMappingContextName == FL::Controls::mappingContexts.at(i).GetName())				
 						currentContextNameIndex = i;
 				}
+				contextNames.push_back(FL::Controls::engineContext.GetName());
+				if (FL::Controls::selectedMappingContextName == FL::Controls::engineContext.GetName())				
+					currentContextNameIndex = FL::Controls::mappingContexts.size();
+
 				FL::GuiCore::TableProps comboTableProps("mappingContextsCombo", "Current Context", selectedContextTableSize);
 				comboTableProps.labelColor = "mappingContextLabelColor";
 				comboTableProps.labelTextColor = "mappingContextLabelTextColor";

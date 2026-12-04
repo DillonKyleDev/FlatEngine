@@ -1,83 +1,6 @@
-# FlatEngine - 3D + 2D Game Engine </br>
-
-<a href="https://github.com/DillonKyleDev/FlatEngine2D?tab=readme-ov-file#documentation">Jump to documentation</a></br>
+# FlatEngine - 2D & 3D Game Engine</br>
 
 <img width="1919" height="1031" alt="Progress" src="https://github.com/user-attachments/assets/415f91e6-4578-4244-b0fc-59846ed5f06a" />
-
-
-
-**Update:** FlatEngine2D, the 2D-only version of FlatEngine without Vulkan, just got a new major release: V2.0.  It can be found here:</br>
-
-https://github.com/DillonKyleDev/FlatEngine2D</br></br>
-
-## Building FlatEngine From Source
-
-There currently is not a stable release for building from source, but if you are okay with some crashes and wish to proceed anyway, here's how to get setup for Linux VSCodium users:
-
-VSCodium extensions you may want:
-lldb, clangd, clang-format by xaver
-
-1. Clone the repo.
-   
-2. Run the install script:
-
-`sh install_dependencies.sh`
-
-3. Generate makefiles:
-
-`premake5 gmake`
-
-4. Build:
-
-`make config=debug`
-
-5. (If using clangd) generate compile_commands.json for clangd
-
-`bash bear -- make config=debug`
-
-That's it. All other dependencies are in /Vendor/.  You're now set up to use the engine and edit it's source code as you wish. See the `up_and_running.txt` file for more info on adding files and troubleshooting.
-
-### Disclaimer
-
-- This Readme from here on is fairly out of date and does not reflect the current state of FlatEngine. The engine has seen many improvements and additions since this was last edited.
-- This project is in active development.
-- This is a hobby project. It is not currently in a production state and won't be for a while.  FlatEngine is likely more useful to you in it's current state as a code reference than a game development tool, though I am far from an expert in this field so use your own judgement when using FlatEngine as a reference.</br>
-- Things will change with updates.</br>
-- Key systems are not optimized.</br>
-- The engine will likely crash eventually so save often. There is no autosave function. However, when loading into a new scene, or when starting the game loop, FlatEngine2D saves a temporary copy of your scene in `engine/tempFiles`. The engine will then load this copy once you stop the game loop, preserving changes made after last save but before starting the game loop.</br>
-- The Box2D implementation is only partly complete and the components section has yet to be updated to reflect the changes. Expect ReadMe documentation changes to accompany the next major release of FlatEngine2D.</br>
-- The ReadMe's Documentation section in general should be considered mostly out of date.
-
-# Updates
-
-## Oct. 5th, 2025 - Multiple Viewport Rendering & CPU Bottleneck
-
-I was able to get the Game View viewport rendering through a Camera component in the scene using a second renderpass.</br>
-
-There are many tweaks I can make to improve performance and those will come as my understanding of Vulkan and the needs of my engine improves, but after simply grouping objects to render by Material/Graphics Pipeline, the performance improvement was substantial.  My next step is look into VkDrawIndexedIndirect() for submitting multiple draw commands at once to be sent to the GPU for execution, and multithreading.  Further investigation is required.
-
-## Sept. 24th, 2025 - Custom Material UBOs
-
-Because I am using GitHub LFS (Large File Storage) to push changes to this repository, you MUST clone the repository instead of downloading it directly.  This is because when you download it directly, the large files only contain pointers to the full large files and will cause compilation errors stating there are corrupt files present in the build.  If you clone the repository using your preferred method you shouldn't have any issues compiling and running the current build so long as you have the VulkanSDK installed on your PC.
-
-I've added a Light Component and I've just begun to implement per-material Uniform Buffer Objects using preset sized arrays of glm::vec4s so they can be edited using scripts within the engine at runtime.  I got it working in it's most basic form but quite a bit still needs to be done to flesh it out.  At the moment, all Materials are initialized with the same glm::vec4s for testing purposes.
-
-## Sept. 18th, 2025 - Fixes
-
-Window resizing is now fixed and so is crashing immediately on launch, (at least on my native laptop monitor).  The crash seemed to have something to do with it picking my integrated graphics card over my discrete GPU but more investigation is required and more VkPhysicalDevice selection options need to be created.  I also fixed up several validation errors.  There is still a bug in VulkanMangager::DrawFrame() that is causing an issue with semaphores, fences, and aquiring the next available image that only seems to appear when my laptop is not connected to my external monitor.
-
-Best of luck to any who enter at this point.
-
-## Sept. 4th, 2025 - Vulkan Inclusion
-
-This repo is for the 3D version of FlatEngine that uses Vulkan. The 2D-only version of FlatEngine, FlatEngine2D, can now be found in it's own repo here: https://github.com/DillonKyleDev/FlatEngine2D</br>
-
-I'll be starting my next year at college later this month though so progress will be slow until spring break.  The engine is in a rough state and a lot of things are broken and disorganized.</br>
-
-I still need to go through and edit the ReadMe to reflect the change from FlatEngine2D to FlatEngine, among many other things.
-
-
-## Documentation
 
 --------------------------------------------------------------------------------------
 Quick links:
@@ -88,20 +11,16 @@ Quick links:
 4. <a href="https://github.com/DillonKyleDev/FlatEngine2D?tab=readme-ov-file#lua-scripting-in-flatengine">Lua Scripting in FlatEngine2D</a>
 5. <a href="https://github.com/DillonKyleDev/FlatEngine2D?tab=readme-ov-file#lua-functions-available">Lua-FlatEngine2D scripting functions</a>
 6. <a href="https://github.com/DillonKyleDev/FlatEngine2D?tab=readme-ov-file#flatengine-classes-exposed-to-lua---lua-usertypes">FlatEngine2D classes exposed to Lua (Lua usertypes)</a>
---------------------------------------------------------------------------------------
 
 ## About:
 
-FlatEngine is a game engine made using SDL2, Vulkan, ImGui_Docking, and Box2D.  It is a passion project and is intended to replace Unity in all of my future game development projects.  Maybe you will find it useful as well.  See the license for details about using the engine and code, but as far as code I have written and assets I've created, you are free to use them as you wish.  Additionally, I would love to see any projects you are working on or have used any of the engine code for if you would be willing to share it.
+FlatEngine is a passion project and is intended to replace Unity in all of my future game development projects.  Maybe you will find it useful as well.  See the license for details about using the engine and code, but as far as code I have written and assets I've created, you are free to use them as you wish.  I would love to see any projects you are working on or have used any of the engine code for if you would be willing to share it.
 
 I've spent a lot of time with the Unity game engine and so have found comfort in it's design philosophy.  I will be adopting many of Unity's methods for handling various things within my engine.
 
 
---------------------------------------------------------------------------------------
-
-
-## Libraries / Utilities (incomplete list)
-| Library used        | Features supported |
+## Libraries / Utilities
+| LIBRARY / UTILITY        | FEATURES SUPPORTED |
 |:--------------------|:---------------|
 |SDL_2|Window, events, controller input, SDL_ttf for fonts, SDL_Image, and SDL_Mixer for audio|
 |ImGui_Docking|The entire user interface, including all of the interactions within the scene view|
@@ -112,9 +31,42 @@ I've spent a lot of time with the Unity game engine and so have found comfort in
 |Lua/Sol|Lua/Sol is the scripting language embedded in FlatEngine. Scripts are contained in files with the extension ".scp.lua".  See "Using FlatEngine" below for a detailed walkthrough of how to use Lua in FlatEngine.|
 
 
---------------------------------------------------------------------------------------
+## Building FlatEngine From Source
 
-## Viewports
+There currently is not a stable release for building from source, but if you are okay with some crashes and wish to proceed anyway, here's how to get setup for Linux VSCodium users:
+
+VSCodium extensions you may want:
+lldb, clangd, clang-format by xaver
+
+1. Clone the repo.
+   
+2. Run the install script: `sh install_dependencies.sh`
+
+3. Generate makefiles: `premake5 gmake`
+
+4. Build: `make config=debug`
+
+5. (If using clangd) generate compile_commands.json for clangd `bash bear -- make config=debug`
+
+That's it. All other dependencies are in /Vendor/. See the `up_and_running.txt` file for more info on adding new files and troubleshooting.
+
+## Vulkan Updates
+
+### Multiple View Port Rendering & CPU Bottleneck
+
+I was able to get the Game View view port rendering through a Camera component in the scene using a second renderpass.</br>
+
+There are many tweaks I can make to improve performance and those will come as my understanding of Vulkan and the needs of my engine improves, but after simply grouping objects to render by Material/Graphics Pipeline, the performance improvement was substantial.  My next step is look into VkDrawIndexedIndirect() for submitting multiple draw commands at once to be sent to the GPU for execution, and multithreading.  Further investigation is required.
+
+### Custom Material UBOs
+
+I've added a Light Component and I've just begun to implement per-material Uniform Buffer Objects using preset sized arrays of glm::vec4s so they can be edited using scripts within the engine at runtime.  I got it working in it's most basic form but quite a bit still needs to be done to flesh it out.  At the moment, all Materials are initialized with the same glm::vec4s for testing purposes.
+
+### Window Resizing
+
+Window resizing is now fixed and so is crashing immediately on launch, (at least on my native laptop monitor).  The crash seemed to have something to do with it picking my integrated graphics card over my discrete GPU but more investigation is required and more VkPhysicalDevice selection options need to be created.  I also fixed up several validation errors.  There is still a bug in VulkanMangager::DrawFrame() that is causing an issue with semaphores, fences, and aquiring the next available image that only seems to appear when my laptop is not connected to my external monitor.
+
+## Viewports (Example photos outdated)
 
 All available viewports can be seen in the Viewports dropdown menu on the main top bar menu.  Here you can toggle each one visible or invisible.  You can freely drag each viewport to whatever location in the engine you want and can dock them inside each other.  Just grab a viewport by the top tab bar and put it where you want it.
 ____________________________________________________________________________________________________________

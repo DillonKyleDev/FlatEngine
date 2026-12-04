@@ -190,12 +190,12 @@ namespace FlatGui
 					FL::Settings::settings.b_showKeyFrameEditor = !FL::Settings::settings.b_showKeyFrameEditor;
 					FL::Settings::settings.SaveSettings();	
 				}
-				FL::GuiCore::RenderMenuSeparator();
-				if (FL::GuiCore::MenuItem("TileSet Editor", NULL, FL::Settings::settings.b_showTileSetEditor))
-				{
-					FL::Settings::settings.b_showTileSetEditor = !FL::Settings::settings.b_showTileSetEditor;
-					FL::Settings::settings.SaveSettings();	
-				}
+				// FL::GuiCore::RenderMenuSeparator();
+				// if (FL::GuiCore::MenuItem("TileSet Editor", NULL, FL::Settings::settings.b_showTileSetEditor))
+				// {
+				// 	FL::Settings::settings.b_showTileSetEditor = !FL::Settings::settings.b_showTileSetEditor;
+				// 	FL::Settings::settings.SaveSettings();	
+				// }
 				FL::GuiCore::RenderMenuSeparator();
 				if (FL::GuiCore::MenuItem("Mapping Context Editor", NULL, FL::Settings::settings.b_showMappingContextEditor))
 				{

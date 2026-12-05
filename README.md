@@ -14,7 +14,7 @@ Quick links:
 
 ## About:
 
-I started FlatEngine to learn how game engines work and to build a completely free and custom game engine I could use for my development projects.  You are free to use any code I've written and assets I've created for FlatEngine however you wish. I would love to see any projects you are working on or have used any of the engine code for if you would be willing to share it.
+I started FlatEngine to learn how game engines work and to build a completely free and custom game engine I could use for my development projects.  You are free to use any code I've written and assets I've created for FlatEngine however you wish.
 
 
 ## Libraries / Utilities
